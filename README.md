@@ -2,7 +2,10 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 
 ## Getting Started
 
-First, run the development server:
+First, visit [newsapi.org](https://newsapi.org) and get an API key
+In your project's root, create a file as `.env.local` and type `NEXT_PUBLIC_API_KEY = your-api-key`
+
+Now run the development server:
 
 ```bash
 npm run dev
