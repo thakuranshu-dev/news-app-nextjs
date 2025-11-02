@@ -40,18 +40,22 @@ export default function Home() {
   useEffect(()=>{
     let mounted = true;
     const id = setTimeout(()=>{
-      if(query.length > 1 || query !== ""){
         (async ()=>{
           try{
-            const news = await searchArticles(query) as unknown as headlines[];
-            setNewsItems(news);
+            if(query.trim.length > 1 || query !== ""){
+              const news = await searchArticles(query) as unknown as headlines[];
+              setNewsItems(news);
+            }
+            else{
+              const news = await getTopHeadlines() as headlines[];
+              setNewsItems(news);
+            }
           }catch(err){
             setError("Failed to fetch news articles.");
           }
           finally{ if(mounted) setLoading(false); }
         })(); 
-      }
-    }, 800);
+      }, 800);
     return ()=> {clearTimeout(id); mounted = false;};
   }, [query]);
   
@@ -83,7 +87,7 @@ export default function Home() {
       <main className="min-h-screen w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:p-20 p-4 bg-white dark:bg-black sm:items-start">
       {Array.isArray(newsItems) && newsItems.length > 0 && !loading ? newsItems.map((itm, idx)=>(
         <NewsCard key={idx} headline={itm}/>
-      )): <div>No news available at this moment</div>}
+      )): <div className="min-w-full h-full blick place-content-center text-center text-red-500">News articles not available! </div>}
         
       </main>
     </section>
